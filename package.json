@@ -1,0 +1,14 @@
+{
+  "name": "ecom-seller-profit-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:cloud": "npm --prefix Backend/cloud ci",
+    "dev": "npm --prefix Backend/cloud run dev",
+    "build": "npm --prefix Backend/cloud run build",
+    "test": "npm --prefix Backend/cloud test",
+    "install:legacy": "npm --prefix Backend/legacy-postgres ci",
+    "build:legacy": "npm --prefix Backend/legacy-postgres run build",
+    "start:legacy": "npm --prefix Backend/legacy-postgres start"
+  }
+}

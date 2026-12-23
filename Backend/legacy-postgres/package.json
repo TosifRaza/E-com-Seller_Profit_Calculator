@@ -1,0 +1,36 @@
+{
+  "name": "sellerprofit-dashboard",
+  "version": "0.7.0",
+  "private": true,
+  "scripts": {
+    "deploy": "prisma migrate deploy",
+    "validate": "prisma validate",
+    "generate": "prisma generate",
+    "test": "tsc && node tests/research.cjs",
+    "test:db": "node tests/check.cjs && node tests/save.cjs",
+    "build": "tsc && node bundle.cjs && node ../../Frontend/build/dashboard.cjs",
+    "demo": "node demo.cjs",
+    "batch": "node batch.cjs",
+    "start": "node --env-file-if-exists=.api.env dist/server/api.js",
+    "provision": "node provision.cjs",
+    "test:api": "node tests/api.cjs",
+    "test:pricing": "node qa/pricing.cjs",
+    "test:concurrency": "node qa/concurrency.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.5",
+    "@prisma/client": "6.19.0",
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "csv-parse": "6.1.0",
+    "decimal.js": "10.6.0",
+    "esbuild": "0.25.12",
+    "lucide-react": "0.468.0",
+    "pg": "8.23.1",
+    "prisma": "6.19.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "zod": "3.25.76"
+  }
+}
