@@ -62,7 +62,7 @@ export const spec = z
     purchase: z.object(creditFields).strict(),
     levy: fraction,
     requiredFees: z.array(positiveText).min(1),
-    fees: z.record(z.array(tier)),
+    fees: z.record(z.string(), z.array(tier)),
     billedGrams: z.number().int().positive(),
     kept: fraction,
     returned: failure,
