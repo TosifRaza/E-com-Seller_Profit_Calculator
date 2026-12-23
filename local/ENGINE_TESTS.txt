@@ -1,0 +1,71 @@
+SellerProfit v0.4.0 | Node 24.24 | PostgreSQL 17.10 | Prisma 6.19 | clean test database
+All migrations have been successfully applied.
+The schema at prisma/schema.prisma is valid 🚀
+PASS 1 GST inclusive
+PASS 2 GST inclusive
+PASS 3 GST exclusive
+PASS 4 Cost budget
+PASS 5 No purchase ITC
+PASS 6 No ITC
+PASS 7 No purchase ITC
+PASS 8 Shipment
+PASS 9 Shipment
+PASS 10 Amazon handbag sample
+PASS 11 GST TCS
+PASS 12 Income tax TDS
+PASS 13 Net bank
+PASS 14 Normal yield
+PASS 15 Blended ad cost
+PASS 16 ACOS
+PASS 17 ROAS
+PASS 18 Monthly result
+PASS 19 Peak cash need
+PASS 20 Mean contribution
+PASS 21 Break-even minimum
+PASS 22 20% margin minimum
+PASS 23 Max gross purchase at 329 for 20%
+PASS 24 Mean contribution
+PASS 25 Break-even minimum
+PASS 26 20% margin minimum
+PASS 27 Max gross purchase at 329 for 20%
+PASS 28 Total contribution
+PASS 29 Mean contribution
+PASS 30 Break-even minimum
+PASS 31 20% margin minimum
+PASS 32 Max gross purchase at 329 for 20%
+PASS 33 Classification
+PASS 34 Missing rate
+PASS 35 Amazon Handbags
+PASS 36 Flipkart
+PASS 37 ITC
+PASS 38 TDS
+PASS 39 TDS
+PASS 40 Probabilities
+PASS 41 All RTO
+PASS 42 Settlement
+PASS 43 Returns
+PASS 44 Rule conflict
+44 research checks passed including 9 adjacent-paisa comparisons
+10 extra edge checks passed
+12 discontinuous pricing comparisons passed
+1 PASS No context hides rows
+2 PASS Cross workspace write
+3 PASS Cross workspace reads hidden
+4 PASS Cross workspace FK
+5 PASS Adjacent slabs and independent revision
+6 PASS Fee overlap
+7 PASS Immutable fee history
+8 PASS Immutable result
+9 PASS Invalid GST credit
+10 PASS Invalid outcome sum
+11 PASS Exact decimal storage
+12 PASS Duplicate posting
+13 PASS Missing transfer stays pending
+14 PASS Partial payment flagged
+15 PASS Four postings and two transfers reconcile to 244.68
+16 PASS Both bank credits allocated
+17 PASS Views respect workspace isolation
+17 checks passed. Test records and temporary role rolled back.
+PASS Stage 4 save, readback, membership denial, duplicate rejection, cost lines, scenario and audit
+PASS Chromium 1280 px, example, margin, ITC, stress, invalid outcomes, reset, new price and JSON download
+PASS Chromium 360 px, example, margin, ITC, stress, invalid outcomes, reset, new price and JSON download

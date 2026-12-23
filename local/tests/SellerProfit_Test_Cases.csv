@@ -1,0 +1,45 @@
+﻿ID,Check,Input / assumptions,Expected result,Unit,Verification
+1,GST inclusive,Gross 329 at 18% | net,278.81,INR,Arithmetic checked
+2,GST inclusive,Gross 249 at 18% | input GST,37.98,INR,Arithmetic checked
+3,GST exclusive,Base 100 at 18% | total,118.00,INR,Arithmetic checked
+4,Cost budget,329 sale / 249 cost | full ITC at 18% | 20% target,12.03,INR,Arithmetic checked
+5,No purchase ITC,329 gross / 249 cost / 80 net expenses,-50.19,INR,Arithmetic checked
+6,No ITC,329 gross / 249 cost / 94.4 gross expenses,-64.59,INR,Arithmetic checked
+7,No purchase ITC,Kept break-even gross / 249 gross cost / 80 net expenses,388.22,INR,Arithmetic checked
+8,Shipment,30 x 20 x 10 cm / divisor 5000 | volumetric,1.20,kg,Arithmetic checked
+9,Shipment,30 x 20 x 4 cm / 0.5 kg actual / divisor 5000 | greater weight,0.50,kg,Arithmetic checked
+10,Amazon handbag sample,1001 at 12% | referral before GST,120.12,INR,Arithmetic checked
+11,GST TCS,Eligible net taxable base 100000 at 0.5%,500,INR,Arithmetic checked
+12,Income tax TDS,Eligible resident firm gross base 100000 | normal 0.1%,100,INR,Arithmetic checked
+13,Net bank,"329 less 82.60 fees, 1.39 TCS and 0.33 TDS",244.68,INR,Arithmetic checked
+14,Normal yield,12800 / 98 good units,130.61,INR,Arithmetic checked
+15,Blended ad cost,1200 spend / 80 placed,15,INR,Arithmetic checked
+16,ACOS,1200 spend / 6000 attributed sales x 100,20,%,Arithmetic checked
+17,ROAS,6000 attributed sales / 1200 spend,5,x,Arithmetic checked
+18,Monthly result,150 orders x 30 contribution less 3000 fixed,1500,INR,Arithmetic checked
+19,Peak cash need,"Flows -12000,-1500,+9000,-7000",13500,INR,Arithmetic checked
+20,Mean contribution,"Section 13 | kept 100, returned 0, RTO 0 | 100 shipped",-12.20,INR,Arithmetic checked
+21,Break-even minimum,"Section 13 | kept 100, returned 0, RTO 0 | 100 shipped",343.40,INR,Forward verified incl. previous paisa
+22,20% margin minimum,"Section 13 | kept 100, returned 0, RTO 0 | 100 shipped",429.25,INR,Forward verified incl. previous paisa
+23,Max gross purchase at 329 for 20%,"Section 13 | kept 100, returned 0, RTO 0 | 100 shipped",168.80,INR,Forward verified incl. next paisa
+24,Mean contribution,"Section 13 | kept 81, returned 9, RTO 10 | 100 shipped",-25.33,INR,Arithmetic checked
+25,Break-even minimum,"Section 13 | kept 81, returned 9, RTO 10 | 100 shipped",365.91,INR,Forward verified incl. previous paisa
+26,20% margin minimum,"Section 13 | kept 81, returned 9, RTO 10 | 100 shipped",457.39,INR,Forward verified incl. previous paisa
+27,Max gross purchase at 329 for 20%,"Section 13 | kept 81, returned 9, RTO 10 | 100 shipped",146.29,INR,Forward verified incl. next paisa
+28,Total contribution,"Section 13 | kept 81, returned 9, RTO 10 | 100 shipped",-2533.47,INR,Arithmetic checked
+29,Mean contribution,"Section 13 | kept 68, returned 12, RTO 20 | 100 shipped",-32.90,INR,Arithmetic checked
+30,Break-even minimum,"Section 13 | kept 68, returned 12, RTO 20 | 100 shipped",386.09,INR,Forward verified incl. previous paisa
+31,20% margin minimum,"Section 13 | kept 68, returned 12, RTO 20 | 100 shipped",482.62,INR,Forward verified incl. previous paisa
+32,Max gross purchase at 329 for 20%,"Section 13 | kept 68, returned 12, RTO 20 | 100 shipped",126.11,INR,Forward verified incl. next paisa
+33,Classification,Trolley bag without material or construction,Manual review,Decision,Acceptance criterion only
+34,Missing rate,No account-specific shipping quote,"Incomplete, no confirmed profit",Decision,Acceptance criterion only
+35,Amazon Handbags,Price exactly 1000 under cited card,Zero referral only,Decision,Acceptance criterion only
+36,Flipkart,Exactly 1000 with only below-1000 offer,Confirm seller rate,Decision,Acceptance criterion only
+37,ITC,Retail bill without valid business ITC basis,Do not automatically credit,Decision,Acceptance criterion only
+38,TDS,"Individual, eligible, PAN furnished, gross 500000",Exception applies,Decision,Acceptance criterion only
+39,TDS,Same individual at 500001,"Reassess full year, no automatic exemption",Decision,Acceptance criterion only
+40,Probabilities,90 kept + 8 RTO + 5 returns out of 100,Reject,Decision,Acceptance criterion only
+41,All RTO,"Zero sales, positive costs","Loss, margin undefined",Decision,Acceptance criterion only
+42,Settlement,Import identical event twice,One posting,Decision,Acceptance criterion only
+43,Returns,Resellable full value stock,No duplicate inventory loss,Decision,Acceptance criterion only
+44,Rule conflict,Two overlapping fee rules with no priority,Manual review,Decision,Acceptance criterion only

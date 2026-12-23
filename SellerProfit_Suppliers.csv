@@ -1,0 +1,3 @@
+﻿supplier,price,basis,gst,credit,moq,pack,freight,other,extraCredit,bulkAt,bulkPrice,lead,advance,expiry,sample,terms,identity
+"Demo A","148","included","18","no","20","10","300","0","0","100","136","6","25","","no","no","no"
+"Demo B","115","extra","18","no","50","25","640","100","0","","","12","80","","no","no","no"

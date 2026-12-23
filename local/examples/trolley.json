@@ -1,0 +1,116 @@
+{
+  "name": "Shopping trolley | example",
+  "channel": "Illustrative rates",
+  "asOf": "2026-12-22",
+  "classification": "assumed",
+  "regime": "regular",
+  "supply": "intra",
+  "sale": "329",
+  "buy": "249",
+  "saleGst": "0.18",
+  "purchase": {
+    "gst": "0.18",
+    "credit": "1",
+    "invoice": true
+  },
+  "levy": "0",
+  "billedGrams": 500,
+  "kept": "0.81",
+  "orders": 100,
+  "adsPerOrder": "0",
+  "monthlyFixed": "0",
+  "target": "0.2",
+  "priceCap": "5000",
+  "buyCap": "5000",
+  "returned": {
+    "prob": "0.09",
+    "expense": "105",
+    "recovery": "1",
+    "reimbursement": "0"
+  },
+  "rto": {
+    "prob": "0.1",
+    "expense": "60",
+    "recovery": "1",
+    "reimbursement": "0"
+  },
+  "lost": {
+    "prob": "0",
+    "expense": "0",
+    "recovery": "0",
+    "reimbursement": "0"
+  },
+  "cancelled": {
+    "prob": "0",
+    "expense": "0",
+    "recovery": "1",
+    "reimbursement": "0"
+  },
+  "fees": {
+    "shipping": [
+      {
+        "id": "shipping",
+        "source": "Illustrative, Section 13",
+        "revision": 1,
+        "from": "2026-01-01",
+        "until": null,
+        "lo": "0",
+        "hi": null,
+        "minG": 0,
+        "maxG": null,
+        "priority": 0,
+        "basis": "gross",
+        "fixed": "50",
+        "rate": "0",
+        "gst": "0.18",
+        "credit": "1",
+        "invoice": true
+      }
+    ],
+    "platform": [
+      {
+        "id": "platform",
+        "source": "Illustrative, Section 13",
+        "revision": 1,
+        "from": "2026-01-01",
+        "until": null,
+        "lo": "0",
+        "hi": null,
+        "minG": 0,
+        "maxG": null,
+        "priority": 0,
+        "basis": "gross",
+        "fixed": "20",
+        "rate": "0",
+        "gst": "0.18",
+        "credit": "1",
+        "invoice": true
+      }
+    ],
+    "packaging": [
+      {
+        "id": "packaging",
+        "source": "Illustrative, Section 13",
+        "revision": 1,
+        "from": "2026-01-01",
+        "until": null,
+        "lo": "0",
+        "hi": null,
+        "minG": 0,
+        "maxG": null,
+        "priority": 0,
+        "basis": "gross",
+        "fixed": "10",
+        "rate": "0",
+        "gst": "0.18",
+        "credit": "1",
+        "invoice": true
+      }
+    ]
+  },
+  "requiredFees": [
+    "shipping",
+    "platform",
+    "packaging"
+  ]
+}

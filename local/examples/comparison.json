@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Shopping trolley | example",
+    "channel": "Illustrative rates",
+    "base": {
+      "status": "estimate",
+      "issues": [],
+      "decision": "Loss",
+      "perOrder": "-25.33",
+      "marginPercent": "-11.22",
+      "monthly": "-2533.47",
+      "breakEven": "365.91",
+      "targetSale": "457.39",
+      "maxBuy": "146.29",
+      "maxBuyAtCap": false
+    },
+    "stress": {
+      "purchaseUp10": {
+        "status": "estimate",
+        "issues": [],
+        "decision": "Loss",
+        "perOrder": "-42.43",
+        "marginPercent": "-18.79",
+        "monthly": "-4242.71",
+        "breakEven": "390.81",
+        "targetSale": "488.51",
+        "maxBuy": "146.29",
+        "maxBuyAtCap": false
+      },
+      "sellingDown10": {
+        "status": "estimate",
+        "issues": [],
+        "decision": "Loss",
+        "perOrder": "-47.92",
+        "marginPercent": "-23.58",
+        "monthly": "-4791.86",
+        "breakEven": "365.91",
+        "targetSale": "457.39",
+        "maxBuy": "119.97",
+        "maxBuyAtCap": false
+      },
+      "adsUp20": {
+        "status": "estimate",
+        "issues": [],
+        "decision": "Loss",
+        "perOrder": "-25.33",
+        "marginPercent": "-11.22",
+        "monthly": "-2533.47",
+        "breakEven": "365.91",
+        "targetSale": "457.39",
+        "maxBuy": "146.29",
+        "maxBuyAtCap": false
+      },
+      "returnsUp5pp": {
+        "status": "estimate",
+        "issues": [],
+        "decision": "Loss",
+        "perOrder": "-29.51",
+        "marginPercent": "-13.84",
+        "monthly": "-2951.06",
+        "breakEven": "374.52",
+        "targetSale": "468.15",
+        "maxBuy": "137.68",
+        "maxBuyAtCap": false
+      },
+      "noPurchaseCredit": {
+        "status": "estimate",
+        "issues": [],
+        "decision": "Loss",
+        "perOrder": "-56.10",
+        "marginPercent": "-24.84",
+        "monthly": "-5610.10",
+        "breakEven": "410.73",
+        "targetSale": "513.41",
+        "maxBuy": "123.97",
+        "maxBuyAtCap": false
+      },
+      "shippingPlus20": {
+        "status": "estimate",
+        "issues": [],
+        "decision": "Loss",
+        "perOrder": "-41.53",
+        "marginPercent": "-18.39",
+        "monthly": "-4153.47",
+        "breakEven": "389.51",
+        "targetSale": "486.89",
+        "maxBuy": "122.69",
+        "maxBuyAtCap": false
+      }
+    },
+    "combined": {
+      "status": "estimate",
+      "issues": [],
+      "decision": "Loss",
+      "perOrder": "-114.25",
+      "marginPercent": "-59.51",
+      "monthly": "-11424.54",
+      "breakEven": "472.33",
+      "targetSale": "590.41",
+      "maxBuy": "74.37",
+      "maxBuyAtCap": false
+    }
+  }
+]

@@ -1,0 +1,712 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model audit_event {
+  workspace_id String    @db.Uuid
+  id           String    @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  actor        String
+  action       String
+  record_type  String
+  record_id    String    @db.Uuid
+  detail       Json
+  workspace    workspace @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@index([workspace_id, record_id, created_at])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model bank_entry {
+  workspace_id String       @db.Uuid
+  id           String       @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime     @default(now()) @db.Timestamptz(6)
+  seller_id    String       @db.Uuid
+  bank_key     String
+  booked_on    DateTime     @db.Date
+  signed_inr   Decimal      @db.Decimal(22, 6)
+  workspace    workspace    @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  seller       seller       @relation(fields: [workspace_id, seller_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  bank_match   bank_match[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, seller_id, bank_key])
+  @@index([workspace_id, seller_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model bank_match {
+  workspace_id   String     @db.Uuid
+  id             String     @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at     DateTime   @default(now()) @db.Timestamptz(6)
+  settlement_id  String     @db.Uuid
+  bank_entry_id  String     @db.Uuid
+  allocation_key String
+  signed_inr     Decimal    @db.Decimal(22, 6)
+  bank_entry     bank_entry @relation(fields: [workspace_id, bank_entry_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace      workspace  @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  settlement     settlement @relation(fields: [workspace_id, settlement_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, allocation_key])
+  @@index([workspace_id, bank_entry_id])
+  @@index([workspace_id, settlement_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model calculation {
+  workspace_id          String       @db.Uuid
+  id                    String       @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at            DateTime     @default(now()) @db.Timestamptz(6)
+  product_id            String       @db.Uuid
+  listing_id            String?      @db.Uuid
+  quote_id              String?      @db.Uuid
+  as_of                 DateTime     @db.Date
+  engine_version        String
+  request_key           String
+  status                String
+  issues                String[]     @default([])
+  input_snapshot        Json
+  rule_snapshot         Json
+  result_snapshot       Json
+  expected_sales        Decimal?     @db.Decimal(22, 6)
+  expected_contribution Decimal?     @db.Decimal(22, 6)
+  workspace             workspace    @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing               listing?     @relation(fields: [workspace_id, listing_id, product_id], references: [workspace_id, id, product_id], onDelete: NoAction, onUpdate: NoAction)
+  product               product      @relation(fields: [workspace_id, product_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  quote                 quote?       @relation(fields: [workspace_id, quote_id, product_id], references: [workspace_id, id, product_id], onDelete: NoAction, onUpdate: NoAction)
+  cost_line             cost_line[]
+  order_item            order_item[]
+  scenario              scenario[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, request_key])
+  @@index([workspace_id, listing_id])
+  @@index([workspace_id, product_id, created_at(sort: Desc)])
+  @@index([workspace_id, product_id])
+  @@index([workspace_id, quote_id])
+  @@index([workspace_id, created_at(sort: Desc), id(sort: Desc)])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model channel_account {
+  workspace_id String         @db.Uuid
+  id           String         @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime       @default(now()) @db.Timestamptz(6)
+  seller_id    String         @db.Uuid
+  platform     String
+  account_key  String
+  workspace    workspace      @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  seller       seller         @relation(fields: [workspace_id, seller_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  fee_card     fee_card[]
+  import_batch import_batch[]
+  listing      listing[]
+  posting      posting[]
+  rate_rule    rate_rule[]
+  settlement   settlement[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, platform, account_key])
+  @@index([workspace_id, seller_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model cost_line {
+  workspace_id   String      @db.Uuid
+  id             String      @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at     DateTime    @default(now()) @db.Timestamptz(6)
+  calculation_id String      @db.Uuid
+  rate_rule_id   String?     @db.Uuid
+  component      String
+  basis          String
+  gross          Decimal     @db.Decimal(22, 6)
+  gst            Decimal     @db.Decimal(22, 6)
+  credit         Decimal     @db.Decimal(22, 6)
+  calculation    calculation @relation(fields: [workspace_id, calculation_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace      workspace   @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  rate_rule      rate_rule?  @relation(fields: [workspace_id, rate_rule_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@index([workspace_id, calculation_id])
+  @@index([workspace_id, rate_rule_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model evidence {
+  workspace_id     String        @db.Uuid
+  id               String        @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at       DateTime      @default(now()) @db.Timestamptz(6)
+  origin           String
+  locator          String
+  checked_at       DateTime      @db.Timestamptz(6)
+  reviewer         String
+  document_version String
+  workspace        workspace     @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  fee_card         fee_card[]
+  hsn_entry        hsn_entry[]
+  period_cost      period_cost[]
+  quote            quote[]
+  rate_rule        rate_rule[]
+  tax_event        tax_event[]
+
+  @@id([workspace_id, id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model hsn_entry {
+  workspace_id String      @db.Uuid
+  id           String      @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime    @default(now()) @db.Timestamptz(6)
+  evidence_id  String      @db.Uuid
+  code         String
+  description  String
+  edition      String
+  evidence     evidence    @relation(fields: [workspace_id, evidence_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace    workspace   @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product      product[]
+  rate_rule    rate_rule[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, edition, code])
+  @@index([workspace_id, evidence_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model import_batch {
+  workspace_id       String          @db.Uuid
+  id                 String          @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  channel_account_id String          @db.Uuid
+  source_key         String
+  content_hash       String
+  imported_by        String
+  channel_account    channel_account @relation(fields: [workspace_id, channel_account_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          workspace       @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  posting            posting[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, channel_account_id, content_hash])
+  @@unique([workspace_id, id, channel_account_id])
+  @@index([workspace_id, channel_account_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model inventory_move {
+  workspace_id  String      @db.Uuid
+  id            String      @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at    DateTime    @default(now()) @db.Timestamptz(6)
+  warehouse_id  String      @db.Uuid
+  product_id    String      @db.Uuid
+  order_item_id String?     @db.Uuid
+  event_key     String
+  occurred_at   DateTime    @db.Timestamptz(6)
+  bucket        String
+  unit_delta    Int
+  value_delta   Decimal     @db.Decimal(22, 6)
+  workspace     workspace   @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order_item    order_item? @relation(fields: [workspace_id, order_item_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  product       product     @relation(fields: [workspace_id, product_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  warehouse     warehouse   @relation(fields: [workspace_id, warehouse_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, warehouse_id, event_key])
+  @@index([workspace_id, order_item_id])
+  @@index([workspace_id, product_id])
+  @@index([workspace_id, warehouse_id])
+  @@index([workspace_id, warehouse_id, product_id, occurred_at])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model listing {
+  workspace_id       String          @db.Uuid
+  id                 String          @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  channel_account_id String          @db.Uuid
+  product_id         String          @db.Uuid
+  warehouse_id       String          @db.Uuid
+  external_sku       String
+  category           String
+  fulfilment         String
+  pack_grams         Int?
+  length_mm          Int?
+  width_mm           Int?
+  height_mm          Int?
+  calculation        calculation[]
+  channel_account    channel_account @relation(fields: [workspace_id, channel_account_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          workspace       @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product            product         @relation(fields: [workspace_id, product_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  warehouse          warehouse       @relation(fields: [workspace_id, warehouse_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  order_item         order_item[]
+  period_cost        period_cost[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, channel_account_id, external_sku, warehouse_id, fulfilment])
+  @@unique([workspace_id, id, product_id])
+  @@index([workspace_id, channel_account_id])
+  @@index([workspace_id, product_id])
+  @@index([workspace_id, warehouse_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model membership {
+  workspace_id String    @db.Uuid
+  id           String    @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  subject      String
+  access_level String
+  api_key      api_key[]
+  workspace    workspace @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, subject])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model order_item {
+  workspace_id      String           @db.Uuid
+  id                String           @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at        DateTime         @default(now()) @db.Timestamptz(6)
+  listing_id        String           @db.Uuid
+  calculation_id    String?          @db.Uuid
+  order_key         String
+  item_key          String
+  placed_at         DateTime         @db.Timestamptz(6)
+  units             Int
+  destination_state String           @db.VarChar(2)
+  gross_inr         Decimal          @db.Decimal(22, 6)
+  inventory_move    inventory_move[]
+  calculation       calculation?     @relation(fields: [workspace_id, calculation_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace         workspace        @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing           listing          @relation(fields: [workspace_id, listing_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  posting           posting[]
+  return_event      return_event[]
+  shipment          shipment[]
+  tax_event         tax_event[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, listing_id, order_key, item_key])
+  @@index([workspace_id, calculation_id])
+  @@index([workspace_id, listing_id])
+  @@index([workspace_id, placed_at])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model period_cost {
+  workspace_id     String    @db.Uuid
+  id               String    @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+  seller_id        String    @db.Uuid
+  listing_id       String?   @db.Uuid
+  evidence_id      String    @db.Uuid
+  category         String
+  period_start     DateTime  @db.Date
+  period_end       DateTime  @db.Date
+  net_cost         Decimal   @db.Decimal(22, 6)
+  allocation_basis String
+  metrics          Json      @default("{}")
+  evidence         evidence  @relation(fields: [workspace_id, evidence_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace        workspace @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing          listing?  @relation(fields: [workspace_id, listing_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  seller           seller    @relation(fields: [workspace_id, seller_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@index([workspace_id, evidence_id])
+  @@index([workspace_id, listing_id])
+  @@index([workspace_id, seller_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model posting {
+  workspace_id       String          @db.Uuid
+  id                 String          @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  channel_account_id String          @db.Uuid
+  import_batch_id    String          @db.Uuid
+  settlement_id      String          @db.Uuid
+  order_item_id      String?         @db.Uuid
+  event_key          String
+  effective_at       DateTime        @db.Timestamptz(6)
+  component          String
+  signed_inr         Decimal         @db.Decimal(22, 6)
+  raw_reference      String
+  channel_account    channel_account @relation(fields: [workspace_id, channel_account_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          workspace       @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  import_batch       import_batch    @relation(fields: [workspace_id, import_batch_id, channel_account_id], references: [workspace_id, id, channel_account_id], onDelete: NoAction, onUpdate: NoAction)
+  order_item         order_item?     @relation(fields: [workspace_id, order_item_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  settlement         settlement      @relation(fields: [workspace_id, settlement_id, channel_account_id], references: [workspace_id, id, channel_account_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, channel_account_id, event_key])
+  @@index([workspace_id, channel_account_id])
+  @@index([workspace_id, import_batch_id])
+  @@index([workspace_id, order_item_id])
+  @@index([workspace_id, settlement_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model product {
+  workspace_id   String           @db.Uuid
+  id             String           @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at     DateTime         @default(now()) @db.Timestamptz(6)
+  hsn_entry_id   String?          @db.Uuid
+  sku            String
+  title          String
+  material       String?
+  specification  Json             @default("{}")
+  classification String           @default("review")
+  calculation    calculation[]
+  inventory_move inventory_move[]
+  listing        listing[]
+  workspace      workspace        @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  hsn_entry      hsn_entry?       @relation(fields: [workspace_id, hsn_entry_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  quote          quote[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, sku])
+  @@index([workspace_id, hsn_entry_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model quote {
+  workspace_id    String        @db.Uuid
+  id              String        @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at      DateTime      @default(now()) @db.Timestamptz(6)
+  supplier_id     String        @db.Uuid
+  product_id      String        @db.Uuid
+  evidence_id     String        @db.Uuid
+  quoted_on       DateTime      @db.Date
+  units           Int
+  usable_units    Int
+  batch_gross     Decimal       @db.Decimal(22, 6)
+  recoverable_gst Decimal?      @db.Decimal(22, 6)
+  inbound_costs   Json
+  calculation     calculation[]
+  evidence        evidence      @relation(fields: [workspace_id, evidence_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace       workspace     @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product         product       @relation(fields: [workspace_id, product_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  supplier        supplier      @relation(fields: [workspace_id, supplier_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, id, product_id])
+  @@index([workspace_id, evidence_id])
+  @@index([workspace_id, product_id])
+  @@index([workspace_id, supplier_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This table contains exclusion constraints and requires additional setup for migrations. Visit https://pris.ly/d/exclusion-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model rate_rule {
+  workspace_id       String           @db.Uuid
+  id                 String           @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at         DateTime         @default(now()) @db.Timestamptz(6)
+  evidence_id        String           @db.Uuid
+  hsn_entry_id       String?          @db.Uuid
+  channel_account_id String?          @db.Uuid
+  kind               String
+  scope_key          String
+  revision           Int
+  priority           Int              @default(0)
+  basis              String
+  conditions         Json
+  valid_from         DateTime         @db.Date
+  valid_until        DateTime?        @db.Date
+  min_value          Decimal          @default(0) @db.Decimal(22, 6)
+  max_value          Decimal?         @db.Decimal(22, 6)
+  min_grams          Int              @default(0)
+  max_grams          Int?
+  fraction           Decimal?         @db.Decimal(14, 10)
+  fixed_inr          Decimal?         @db.Decimal(22, 6)
+  fee_card_id        String?          @db.Uuid
+  cost_line          cost_line[]
+  channel_account    channel_account? @relation(fields: [workspace_id, channel_account_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  evidence           evidence         @relation(fields: [workspace_id, evidence_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  fee_card           fee_card?        @relation(fields: [workspace_id, fee_card_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          workspace        @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  hsn_entry          hsn_entry?       @relation(fields: [workspace_id, hsn_entry_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@index([workspace_id, channel_account_id])
+  @@index([workspace_id, evidence_id])
+  @@index([workspace_id, hsn_entry_id])
+  @@index([workspace_id, kind, scope_key, revision(sort: Desc)])
+  @@index([workspace_id, fee_card_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model registration {
+  workspace_id String      @db.Uuid
+  id           String      @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime    @default(now()) @db.Timestamptz(6)
+  seller_id    String      @db.Uuid
+  state_code   String      @db.VarChar(2)
+  gstin_token  String?
+  regime       String
+  valid_from   DateTime    @db.Date
+  valid_until  DateTime?   @db.Date
+  workspace    workspace   @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  seller       seller      @relation(fields: [workspace_id, seller_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  tax_event    tax_event[]
+  warehouse    warehouse[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, seller_id, state_code, valid_from])
+  @@index([workspace_id, seller_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model return_event {
+  workspace_id  String     @db.Uuid
+  id            String     @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at    DateTime   @default(now()) @db.Timestamptz(6)
+  order_item_id String     @db.Uuid
+  shipment_id   String?    @db.Uuid
+  event_key     String
+  event_at      DateTime   @db.Timestamptz(6)
+  kind          String
+  detail        Json
+  workspace     workspace  @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order_item    order_item @relation(fields: [workspace_id, order_item_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  shipment      shipment?  @relation(fields: [workspace_id, shipment_id, order_item_id], references: [workspace_id, id, order_item_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, order_item_id, event_key])
+  @@index([workspace_id, order_item_id])
+  @@index([workspace_id, shipment_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model scenario {
+  workspace_id    String      @db.Uuid
+  id              String      @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at      DateTime    @default(now()) @db.Timestamptz(6)
+  calculation_id  String      @db.Uuid
+  label           String
+  kept            Decimal     @db.Decimal(12, 10)
+  returned        Decimal     @db.Decimal(12, 10)
+  rto             Decimal     @db.Decimal(12, 10)
+  cancelled       Decimal     @db.Decimal(12, 10)
+  lost            Decimal     @db.Decimal(12, 10)
+  outcome_details Json
+  calculation     calculation @relation(fields: [workspace_id, calculation_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace       workspace   @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, calculation_id, label])
+  @@index([workspace_id, calculation_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model seller {
+  workspace_id    String            @unique(map: "single_seller") @db.Uuid
+  id              String            @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  label           String
+  pan_token       String
+  entity_type     String
+  bank_entry      bank_entry[]
+  channel_account channel_account[]
+  period_cost     period_cost[]
+  registration    registration[]
+  workspace       workspace         @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, pan_token])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model settlement {
+  workspace_id       String          @db.Uuid
+  id                 String          @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  channel_account_id String          @db.Uuid
+  external_key       String
+  payout_date        DateTime        @db.Date
+  stated_inr         Decimal         @db.Decimal(22, 6)
+  bank_match         bank_match[]
+  posting            posting[]
+  channel_account    channel_account @relation(fields: [workspace_id, channel_account_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          workspace       @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, channel_account_id, external_key])
+  @@unique([workspace_id, id, channel_account_id])
+  @@index([workspace_id, channel_account_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model shipment {
+  workspace_id  String         @db.Uuid
+  id            String         @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at    DateTime       @default(now()) @db.Timestamptz(6)
+  order_item_id String         @db.Uuid
+  carrier       String
+  tracking      String
+  shipped_at    DateTime       @db.Timestamptz(6)
+  charged_grams Int?
+  return_event  return_event[]
+  workspace     workspace      @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order_item    order_item     @relation(fields: [workspace_id, order_item_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, id, order_item_id])
+  @@unique([workspace_id, order_item_id, carrier, tracking])
+  @@index([workspace_id, order_item_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model supplier {
+  workspace_id String    @db.Uuid
+  id           String    @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  label        String
+  supplier_key String
+  quote        quote[]
+  workspace    workspace @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, supplier_key])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model tax_event {
+  workspace_id    String       @db.Uuid
+  id              String       @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at      DateTime     @default(now()) @db.Timestamptz(6)
+  registration_id String       @db.Uuid
+  evidence_id     String       @db.Uuid
+  order_item_id   String?      @db.Uuid
+  event_key       String
+  effective_on    DateTime     @db.Date
+  document_ref    String
+  tax_head        String
+  event_type      String
+  taxable_base    Decimal?     @db.Decimal(22, 6)
+  signed_tax      Decimal      @db.Decimal(22, 6)
+  evidence        evidence     @relation(fields: [workspace_id, evidence_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace       workspace    @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order_item      order_item?  @relation(fields: [workspace_id, order_item_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  registration    registration @relation(fields: [workspace_id, registration_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, registration_id, event_key, tax_head])
+  @@index([workspace_id, evidence_id])
+  @@index([workspace_id, order_item_id])
+  @@index([workspace_id, registration_id, effective_on])
+  @@index([workspace_id, registration_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model warehouse {
+  workspace_id    String           @db.Uuid
+  id              String           @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at      DateTime         @default(now()) @db.Timestamptz(6)
+  registration_id String           @db.Uuid
+  label           String
+  pincode         String           @db.VarChar(6)
+  inventory_move  inventory_move[]
+  listing         listing[]
+  workspace       workspace        @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  registration    registration     @relation(fields: [workspace_id, registration_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, registration_id, label])
+  @@index([workspace_id, registration_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model workspace {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  api_key         api_key[]
+  audit_event     audit_event[]
+  bank_entry      bank_entry[]
+  bank_match      bank_match[]
+  calculation     calculation[]
+  channel_account channel_account[]
+  cost_line       cost_line[]
+  evidence        evidence[]
+  fee_card        fee_card[]
+  hsn_entry       hsn_entry[]
+  import_batch    import_batch[]
+  inventory_move  inventory_move[]
+  listing         listing[]
+  membership      membership[]
+  order_item      order_item[]
+  period_cost     period_cost[]
+  posting         posting[]
+  product         product[]
+  quote           quote[]
+  rate_rule       rate_rule[]
+  registration    registration[]
+  return_event    return_event[]
+  scenario        scenario[]
+  seller          seller?
+  settlement      settlement[]
+  shipment        shipment[]
+  supplier        supplier[]
+  tax_event       tax_event[]
+  warehouse       warehouse[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model api_key {
+  workspace_id  String     @db.Uuid
+  id            String     @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  membership_id String     @db.Uuid
+  digest        String     @db.Char(64)
+  created_at    DateTime   @default(now()) @db.Timestamptz(6)
+  expires_at    DateTime   @db.Timestamptz(6)
+  revoked_at    DateTime?  @db.Timestamptz(6)
+  workspace     workspace  @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  membership    membership @relation(fields: [workspace_id, membership_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, digest])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model fee_card {
+  workspace_id       String          @db.Uuid
+  id                 String          @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  channel_account_id String          @db.Uuid
+  evidence_id        String          @db.Uuid
+  label              String
+  revision           Int
+  required_fees      String[]
+  channel_account    channel_account @relation(fields: [workspace_id, channel_account_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  evidence           evidence        @relation(fields: [workspace_id, evidence_id], references: [workspace_id, id], onDelete: NoAction, onUpdate: NoAction)
+  workspace          workspace       @relation(fields: [workspace_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  rate_rule          rate_rule[]
+
+  @@id([workspace_id, id])
+  @@unique([workspace_id, channel_account_id, label, revision])
+}

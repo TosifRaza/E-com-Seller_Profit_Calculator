@@ -1,0 +1,105 @@
+SellerProfit v0.5.0 | Node 24.24.0 | Postgres 17.10 | local test
+The schema at prisma/schema.prisma is valid 🚀
+✔ Generated Prisma Client (v6.19.0) to ./node_modules/@prisma/client in 423ms
+PASS 1 GST inclusive
+PASS 2 GST inclusive
+PASS 3 GST exclusive
+PASS 4 Cost budget
+PASS 5 No purchase ITC
+PASS 6 No ITC
+PASS 7 No purchase ITC
+PASS 8 Shipment
+PASS 9 Shipment
+PASS 10 Amazon handbag sample
+PASS 11 GST TCS
+PASS 12 Income tax TDS
+PASS 13 Net bank
+PASS 14 Normal yield
+PASS 15 Blended ad cost
+PASS 16 ACOS
+PASS 17 ROAS
+PASS 18 Monthly result
+PASS 19 Peak cash need
+PASS 20 Mean contribution
+PASS 21 Break-even minimum
+PASS 22 20% margin minimum
+PASS 23 Max gross purchase at 329 for 20%
+PASS 24 Mean contribution
+PASS 25 Break-even minimum
+PASS 26 20% margin minimum
+PASS 27 Max gross purchase at 329 for 20%
+PASS 28 Total contribution
+PASS 29 Mean contribution
+PASS 30 Break-even minimum
+PASS 31 20% margin minimum
+PASS 32 Max gross purchase at 329 for 20%
+PASS 33 Classification
+PASS 34 Missing rate
+PASS 35 Amazon Handbags
+PASS 36 Flipkart
+PASS 37 ITC
+PASS 38 TDS
+PASS 39 TDS
+PASS 40 Probabilities
+PASS 41 All RTO
+PASS 42 Settlement
+PASS 43 Returns
+PASS 44 Rule conflict
+44 research checks passed including 9 adjacent-paisa comparisons
+10 extra edge checks passed
+12 discontinuous pricing comparisons passed
+1 PASS No context hides rows
+2 PASS Cross workspace write
+3 PASS Cross workspace reads hidden
+4 PASS Cross workspace FK
+5 PASS Adjacent slabs and independent revision
+6 PASS Fee overlap
+7 PASS Immutable fee history
+8 PASS Immutable result
+9 PASS Invalid GST credit
+10 PASS Invalid outcome sum
+11 PASS Exact decimal storage
+12 PASS Duplicate posting
+13 PASS Missing transfer stays pending
+14 PASS Partial payment flagged
+15 PASS Four postings and two transfers reconcile to 244.68
+16 PASS Both bank credits allocated
+17 PASS Views respect workspace isolation
+17 checks passed. Test records and temporary role rolled back.
+PASS Stage 4 save, readback, membership denial, duplicate rejection, cost lines, scenario and audit
+1 PASS Health
+2 PASS Missing token
+3 PASS Owner access
+4 PASS Viewer cannot create products
+5 PASS HSN reference
+6 PASS Linked product
+7 PASS Other workspace hidden
+8 PASS Overlapping fees roll back
+9 PASS Rule lookup and reverse price
+10 PASS Cross-workspace linked preview denied
+11 PASS Tax validity
+12 PASS Manual and linked calculation identical
+13 PASS Implicit missing fee blocked
+14 PASS Expired rates block result
+15 PASS Undeclared settings rejected
+16 PASS Duplicate key rejected
+17 PASS Viewer reads history
+18 PASS Foreign calculation hidden
+19 PASS Rate revision preserves history
+20 PASS Reprice saved inputs using original revision
+21 PASS Repricing forbids tax overrides
+22 PASS Repricing leaves one original snapshot
+23 PASS 100 items ranked with invalid last
+24 PASS Freight estimate
+25 PASS Bad CSV rejected
+26 PASS Net payout pending bank transfer
+27 PASS Duplicate import rejected
+28 PASS Partial transfer flagged
+29 PASS Repeated bank entry rejected
+30 PASS Matched payout
+31 PASS No duplicate payouts
+32 PASS Revoked access
+32 API checks passed
+PASS Chromium 1280 px, example, margin, ITC, stress, invalid outcomes, reset, new price and JSON download
+PASS Chromium 360 px, example, margin, ITC, stress, invalid outcomes, reset, new price and JSON download
+PASS 19 collection HTTP requests via local Node runner

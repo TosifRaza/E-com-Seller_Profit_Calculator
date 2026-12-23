@@ -1,0 +1,2 @@
+﻿stock,incoming,leadDays,cycleDays,bufferDays,minBuy,lotSize,asOf,eta,monthlyUnits,lastSale,idleDays,carryPct,orderCost,unitValue,opening,closing,cogs
+18,12,7,14,3,20,10,2026-12-23,2026-12-31,90,2026-12-20,90,18,90,140,4900,2520,11130

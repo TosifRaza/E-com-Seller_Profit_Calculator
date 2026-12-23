@@ -1,0 +1,3 @@
+Break-even volume 100 expected 100
+Monthly profit 0 expected zero
+100 price reports, five timings (ms) [ 70, 64, 66, 63, 62 ] median 64

@@ -1,0 +1,5 @@
+event,component,amount,occurredAt
+demo-sale,sale,329,2026-12-20T12:00:00+05:30
+demo-fees,fees,-82.60,2026-12-20T12:00:00+05:30
+demo-tcs,TCS,-1.39,2026-12-20T12:00:00+05:30
+demo-tds,TDS,-0.33,2026-12-20T12:00:00+05:30

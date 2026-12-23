@@ -1,0 +1,547 @@
+{
+  "info": {
+    "name": "SellerProfit v1 | synthetic workflow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{SP_TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:4310"
+    }
+  ],
+  "item": [
+    {
+      "name": "Service health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Access level",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/me",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manual preview",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Shopping trolley | example\",\n  \"channel\": \"Illustrative rates\",\n  \"asOf\": \"2026-12-22\",\n  \"classification\": \"assumed\",\n  \"regime\": \"regular\",\n  \"supply\": \"intra\",\n  \"sale\": \"329\",\n  \"buy\": \"249\",\n  \"saleGst\": \"0.18\",\n  \"purchase\": {\n    \"gst\": \"0.18\",\n    \"credit\": \"1\",\n    \"invoice\": true\n  },\n  \"levy\": \"0\",\n  \"billedGrams\": 500,\n  \"kept\": \"0.81\",\n  \"orders\": 100,\n  \"adsPerOrder\": \"0\",\n  \"monthlyFixed\": \"0\",\n  \"target\": \"0.2\",\n  \"priceCap\": \"5000\",\n  \"buyCap\": \"5000\",\n  \"returned\": {\n    \"prob\": \"0.09\",\n    \"expense\": \"105\",\n    \"recovery\": \"1\",\n    \"reimbursement\": \"0\"\n  },\n  \"rto\": {\n    \"prob\": \"0.1\",\n    \"expense\": \"60\",\n    \"recovery\": \"1\",\n    \"reimbursement\": \"0\"\n  },\n  \"lost\": {\n    \"prob\": \"0\",\n    \"expense\": \"0\",\n    \"recovery\": \"0\",\n    \"reimbursement\": \"0\"\n  },\n  \"cancelled\": {\n    \"prob\": \"0\",\n    \"expense\": \"0\",\n    \"recovery\": \"1\",\n    \"reimbursement\": \"0\"\n  },\n  \"fees\": {\n    \"shipping\": [\n      {\n        \"id\": \"shipping\",\n        \"source\": \"Illustrative, Section 13\",\n        \"revision\": 1,\n        \"from\": \"2026-01-01\",\n        \"until\": null,\n        \"lo\": \"0\",\n        \"hi\": null,\n        \"minG\": 0,\n        \"maxG\": null,\n        \"priority\": 0,\n        \"basis\": \"gross\",\n        \"fixed\": \"50\",\n        \"rate\": \"0\",\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      }\n    ],\n    \"platform\": [\n      {\n        \"id\": \"platform\",\n        \"source\": \"Illustrative, Section 13\",\n        \"revision\": 1,\n        \"from\": \"2026-01-01\",\n        \"until\": null,\n        \"lo\": \"0\",\n        \"hi\": null,\n        \"minG\": 0,\n        \"maxG\": null,\n        \"priority\": 0,\n        \"basis\": \"gross\",\n        \"fixed\": \"20\",\n        \"rate\": \"0\",\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      }\n    ],\n    \"packaging\": [\n      {\n        \"id\": \"packaging\",\n        \"source\": \"Illustrative, Section 13\",\n        \"revision\": 1,\n        \"from\": \"2026-01-01\",\n        \"until\": null,\n        \"lo\": \"0\",\n        \"hi\": null,\n        \"minG\": 0,\n        \"maxG\": null,\n        \"priority\": 0,\n        \"basis\": \"gross\",\n        \"fixed\": \"10\",\n        \"rate\": \"0\",\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      }\n    ]\n  },\n  \"requiredFees\": [\n    \"shipping\",\n    \"platform\",\n    \"packaging\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shipping weight",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/shipping",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cm\": [\n    \"30\",\n    \"20\",\n    \"10\"\n  ],\n  \"kg\": \"0.5\",\n  \"divisor\": \"5000\",\n  \"minimum\": \"0.5\",\n  \"step\": \"0.5\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create example tax rule",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/tax-rules",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"99009900\",\n  \"description\": \"Synthetic classification\",\n  \"scope\": \"example only\",\n  \"source\": \"Example assumed rate\",\n  \"edition\": \"fixture\",\n  \"revision\": 1,\n  \"from\": \"2026-01-01\",\n  \"until\": null,\n  \"gst\": \"0.18\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"tax\",pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Import example rate card",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/cards",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"Demo\",\n  \"account\": \"test-only\",\n  \"label\": \"Sample kept order\",\n  \"revision\": 1,\n  \"source\": \"Research section 13\",\n  \"requiredFees\": [\n    \"shipping\",\n    \"platform\",\n    \"packaging\"\n  ],\n  \"fees\": {\n    \"shipping\": [\n      {\n        \"id\": \"shipping\",\n        \"source\": \"Illustrative, Section 13\",\n        \"revision\": 1,\n        \"from\": \"2026-01-01\",\n        \"until\": null,\n        \"lo\": \"0\",\n        \"hi\": null,\n        \"minG\": 0,\n        \"maxG\": null,\n        \"priority\": 0,\n        \"basis\": \"gross\",\n        \"fixed\": \"50\",\n        \"rate\": \"0\",\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      }\n    ],\n    \"platform\": [\n      {\n        \"id\": \"platform\",\n        \"source\": \"Illustrative, Section 13\",\n        \"revision\": 1,\n        \"from\": \"2026-01-01\",\n        \"until\": null,\n        \"lo\": \"0\",\n        \"hi\": null,\n        \"minG\": 0,\n        \"maxG\": null,\n        \"priority\": 0,\n        \"basis\": \"gross\",\n        \"fixed\": \"20\",\n        \"rate\": \"0\",\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      }\n    ],\n    \"packaging\": [\n      {\n        \"id\": \"packaging\",\n        \"source\": \"Illustrative, Section 13\",\n        \"revision\": 1,\n        \"from\": \"2026-01-01\",\n        \"until\": null,\n        \"lo\": \"0\",\n        \"hi\": null,\n        \"minG\": 0,\n        \"maxG\": null,\n        \"priority\": 0,\n        \"basis\": \"gross\",\n        \"fixed\": \"10\",\n        \"rate\": \"0\",\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      }\n    ]\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"card\",pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"DEMO-001\",\n  \"title\": \"Shopping trolley | example\",\n  \"taxRuleId\": \"{{tax}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"product\",pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calculate using saved fees",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"{{product}}\",\n  \"settings\": {\n    \"asOf\": \"2026-12-22\",\n    \"regime\": \"regular\",\n    \"supply\": \"intra\",\n    \"sale\": \"329\",\n    \"buy\": \"249\",\n    \"purchase\": {\n      \"gst\": \"0.18\",\n      \"credit\": \"1\",\n      \"invoice\": true\n    },\n    \"levy\": \"0\",\n    \"billedGrams\": 500,\n    \"kept\": \"0.81\",\n    \"orders\": 100,\n    \"adsPerOrder\": \"0\",\n    \"monthlyFixed\": \"0\",\n    \"target\": \"0.2\",\n    \"priceCap\": \"5000\",\n    \"buyCap\": \"5000\",\n    \"returned\": {\n      \"prob\": \"0.09\",\n      \"expense\": \"105\",\n      \"recovery\": \"1\",\n      \"reimbursement\": \"0\"\n    },\n    \"rto\": {\n      \"prob\": \"0.1\",\n      \"expense\": \"60\",\n      \"recovery\": \"1\",\n      \"reimbursement\": \"0\"\n    },\n    \"lost\": {\n      \"prob\": \"0\",\n      \"expense\": \"0\",\n      \"recovery\": \"0\",\n      \"reimbursement\": \"0\"\n    },\n    \"cancelled\": {\n      \"prob\": \"0\",\n      \"expense\": \"0\",\n      \"recovery\": \"1\",\n      \"reimbursement\": \"0\"\n    }\n  },\n  \"cardId\": \"{{card}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Compare two offers",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/compare",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"productId\": \"{{product}}\",\n    \"settings\": {\n      \"asOf\": \"2026-12-22\",\n      \"regime\": \"regular\",\n      \"supply\": \"intra\",\n      \"sale\": \"329\",\n      \"buy\": \"249\",\n      \"purchase\": {\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      },\n      \"levy\": \"0\",\n      \"billedGrams\": 500,\n      \"kept\": \"0.81\",\n      \"orders\": 100,\n      \"adsPerOrder\": \"0\",\n      \"monthlyFixed\": \"0\",\n      \"target\": \"0.2\",\n      \"priceCap\": \"5000\",\n      \"buyCap\": \"5000\",\n      \"returned\": {\n        \"prob\": \"0.09\",\n        \"expense\": \"105\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      },\n      \"rto\": {\n        \"prob\": \"0.1\",\n        \"expense\": \"60\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      },\n      \"lost\": {\n        \"prob\": \"0\",\n        \"expense\": \"0\",\n        \"recovery\": \"0\",\n        \"reimbursement\": \"0\"\n      },\n      \"cancelled\": {\n        \"prob\": \"0\",\n        \"expense\": \"0\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      }\n    },\n    \"cardId\": \"{{card}}\"\n  },\n  {\n    \"productId\": \"{{product}}\",\n    \"settings\": {\n      \"asOf\": \"2026-12-22\",\n      \"regime\": \"regular\",\n      \"supply\": \"intra\",\n      \"sale\": \"329\",\n      \"buy\": \"139\",\n      \"purchase\": {\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      },\n      \"levy\": \"0\",\n      \"billedGrams\": 500,\n      \"kept\": \"0.81\",\n      \"orders\": 100,\n      \"adsPerOrder\": \"0\",\n      \"monthlyFixed\": \"0\",\n      \"target\": \"0.2\",\n      \"priceCap\": \"5000\",\n      \"buyCap\": \"5000\",\n      \"returned\": {\n        \"prob\": \"0.09\",\n        \"expense\": \"105\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      },\n      \"rto\": {\n        \"prob\": \"0.1\",\n        \"expense\": \"60\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      },\n      \"lost\": {\n        \"prob\": \"0\",\n        \"expense\": \"0\",\n        \"recovery\": \"0\",\n        \"reimbursement\": \"0\"\n      },\n      \"cancelled\": {\n        \"prob\": \"0\",\n        \"expense\": \"0\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      }\n    },\n    \"cardId\": \"{{card}}\"\n  }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save estimate",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/calculations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestKey\": \"demo-save\",\n  \"productId\": \"{{product}}\",\n  \"scenario\": {\n    \"settings\": {\n      \"asOf\": \"2026-12-22\",\n      \"regime\": \"regular\",\n      \"supply\": \"intra\",\n      \"sale\": \"329\",\n      \"buy\": \"249\",\n      \"purchase\": {\n        \"gst\": \"0.18\",\n        \"credit\": \"1\",\n        \"invoice\": true\n      },\n      \"levy\": \"0\",\n      \"billedGrams\": 500,\n      \"kept\": \"0.81\",\n      \"orders\": 100,\n      \"adsPerOrder\": \"0\",\n      \"monthlyFixed\": \"0\",\n      \"target\": \"0.2\",\n      \"priceCap\": \"5000\",\n      \"buyCap\": \"5000\",\n      \"returned\": {\n        \"prob\": \"0.09\",\n        \"expense\": \"105\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      },\n      \"rto\": {\n        \"prob\": \"0.1\",\n        \"expense\": \"60\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      },\n      \"lost\": {\n        \"prob\": \"0\",\n        \"expense\": \"0\",\n        \"recovery\": \"0\",\n        \"reimbursement\": \"0\"\n      },\n      \"cancelled\": {\n        \"prob\": \"0\",\n        \"expense\": \"0\",\n        \"recovery\": \"1\",\n        \"reimbursement\": \"0\"\n      }\n    },\n    \"cardId\": \"{{card}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"calc\",pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Historical what-if",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/calculations/{{calc}}/reprice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"buy\": \"139\",\n  \"sale\": \"329\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read snapshot",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/calculations/{{calc}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Import statement",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/settlements",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platform\": \"Demo\",\n  \"account\": \"test-only\",\n  \"reference\": \"test-payout\",\n  \"payoutDate\": \"2026-12-22\",\n  \"stated\": \"244.68\",\n  \"csv\": \"event,component,amount,occurredAt\\ndemo-sale,sale,329,2026-12-20T12:00:00+05:30\\ndemo-fees,fees,-82.60,2026-12-20T12:00:00+05:30\\ndemo-tcs,TCS,-1.39,2026-12-20T12:00:00+05:30\\ndemo-tds,TDS,-0.33,2026-12-20T12:00:00+05:30\\n\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"settlement\",pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Match bank transfer",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/v1/settlements/{{settlement}}/transfers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bankKey\": \"demo-bank\",\n  \"amount\": \"244.68\",\n  \"bookedOn\": \"2026-12-22\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List tax-rules",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/tax-rules",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List cards",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/cards",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/products",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List calculations",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/calculations",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List settlements",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/v1/settlements",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

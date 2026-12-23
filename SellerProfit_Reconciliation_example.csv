@@ -1,0 +1,4 @@
+﻿ref,market,due,expected,tcs,tds,statement,statement_minus_expected,bank_net,bank_minus_target,remaining_signed,days_late,status
+DEMO-A,Meesho,2026-12-17,8750.00,40.00,10.00,8700.00,-50.00,8700.00,0.00,0.00,2,Check statement
+DEMO-B,Amazon,2026-12-21,8750.00,40.00,10.00,8750.00,0.00,6000.00,-2750.00,2750.00,2,Overdue
+DEMO-C,Flipkart,2027-01-02,8750.00,40.00,10.00,,,0.00,-8750.00,8750.00,0,Pending

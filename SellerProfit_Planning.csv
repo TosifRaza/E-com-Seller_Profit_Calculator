@@ -1,0 +1,3 @@
+﻿name,buy,sale,shipping,platform,ref,packing,ads,goal,orders,ret,rto,retLoss,rtoLoss,market,tax,inTax,feeTax,packTax,fixed,budget,stock,incoming,leadDays,cycleDays,bufferDays,payoutDays,minBuy,lotSize,roiGoal,cashExtra,prepaid
+Example A,249,499,50,20,0,10,0,20,100,9,10,105,60,Amazon,18,18,18,18,0,25000,0,0,7,14,3,7,1,1,20,0,no
+Example A,249,499,54,28.5,0,10,0,20,100,9,10,105,60,Flipkart,18,18,18,18,0,25000,0,0,7,14,3,7,1,1,20,0,no

@@ -1,0 +1,3 @@
+﻿name,buy,sale,shipping,platform,ref,packing,ads,goal,orders,ret,rto,retLoss,rtoLoss
+Example A,249,499,50,20,0,10,0,20,100,9,10,105,60
+Example B,199,399,45,18,0,8,0,20,100,9,10,105,60

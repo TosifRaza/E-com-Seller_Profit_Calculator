@@ -1,0 +1,8 @@
+﻿start,opening,kind,ref,date,market,gross,refunds,fees,delivery,other,credits,tcsMode,tcsValue,tdsMode,tdsValue,statement,profit,against,amount,state
+2026-12-11,3000,payout,DEMO-A,2026-12-17,Meesho,10000,0,1000,200,0,0,rate,8000,rate,10000,8700,1450,,,
+2026-12-11,3000,receipt,BANK-A,2026-12-19,,,,,,,,,,,,,,DEMO-A,8700,
+2026-12-11,3000,payout,DEMO-B,2026-12-21,Amazon,10000,0,1000,200,0,0,rate,8000,rate,10000,8750,1500,,,
+2026-12-11,3000,receipt,BANK-B,2026-12-20,,,,,,,,,,,,,,DEMO-B,6000,
+2026-12-11,3000,payout,DEMO-C,2027-01-02,Flipkart,10000,0,1000,200,0,0,rate,8000,rate,10000,,,,,
+2026-12-11,3000,expense,STOCK-A,2026-12-14,,,,,,,,,,,,,,,2500,posted
+2026-12-11,3000,expense,STOCK-B,2026-12-26,,,,,,,,,,,,,,,18000,planned
