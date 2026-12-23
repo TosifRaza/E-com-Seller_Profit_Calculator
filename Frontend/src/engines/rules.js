@@ -1,7 +1,9 @@
 import { d, evaluate } from '../../../Shared/domain/engine'
 import { extra } from '../models/defaults'
+import cbicSnapshot from '../data/cbic-goods-rates.json'
 export const snapshot = '2026-12-23'
 export const sources = {
+  cbic: 'https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html',
   gst: 'https://www.courier.cbic.gov.in/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf',
   bags: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163561&lang=2&reg=48',
   amend: 'https://taxinformation.cbic.gov.in/view-pdf/1010641/ENG/Notifications',
@@ -49,6 +51,38 @@ export function matches(input) {
       (/^\d{6}(\d{2})?$/.test(q) && q.startsWith(g.code) && g.code.length === 4) ||
       g.label.toLowerCase().replace(/\s+/g, '').includes(q),
   )
+}
+export const cbicRateSnapshot = cbicSnapshot
+export const cbicGoods = cbicSnapshot.goods
+  .filter((row) => row.selectable)
+  .map((row) => ({
+    id: `CBIC:${cbicSnapshot.retrievedAt}:${row.schedule}:${row.serial}`,
+    schedule: row.schedule,
+    serial: row.serial,
+    code: row.hsn,
+    label: row.description,
+    tax: row.gstPercent,
+    cgst: row.cgst,
+    sgstUtgst: row.sgstUtgst,
+    cess: row.cess,
+  }))
+const cbicById = new Map(cbicGoods.map((row) => [row.id, row]))
+export function findGoods(id) {
+  return cbicById.get(id) || goods.find((row) => row.id === id)
+}
+export function matchesCbicGoods(input) {
+  const query = input.trim().toLocaleLowerCase('en-IN')
+  const digits = query.replace(/\D/g, '')
+  if (!query) return cbicGoods
+  return cbicGoods.filter((row) => {
+    const code = row.code.toLocaleLowerCase('en-IN')
+    const codeDigits = code.replace(/\D/g, '')
+    return (
+      row.label.toLocaleLowerCase('en-IN').includes(query) ||
+      code.includes(query) ||
+      (digits.length >= 2 && codeDigits.includes(digits))
+    )
+  })
 }
 export const amCategories = {
   backpack: ['Backpacks, laptop sleeves and bags', 14.5],
@@ -180,7 +214,7 @@ export function cardFor(c) {
   return { tiers, cap, tag, weight, collection, values }
 }
 export function resolveForm(f) {
-  const hsn = f.hsnKey && goods.find((x) => x.id === f.hsnKey)
+  const hsn = f.hsnKey && findGoods(f.hsnKey)
   if (f.hsnKey && !hsn) throw Error('Review the HSN selection.')
   const card = f.card ? cardFor(f) : null
   return { ...f, ...card?.values, ...(hsn ? { tax: hsn.tax } : {}) }

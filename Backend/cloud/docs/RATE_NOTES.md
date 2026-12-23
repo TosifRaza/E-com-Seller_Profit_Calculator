@@ -1,14 +1,25 @@
 # SellerProfit · India rate notes
 
-Reviewed 23 December 2026. The assistant is optional. Select only a matching entry, verify the listing and check your own invoices. These public tables do not identify the seller's eligibility, apply account offers, fetch platform data or determine a binding HSN. They are point-in-time planning inputs.
+Reviewed 23 December 2026. These dated public references are planning inputs. Check current notifications, product facts and invoices before listing.
 
 ## GST search
 
-The schedule picker covers 24 descriptions at 5% or 18%. The rates shown are combined sales GST. Confirm product material, use and full tariff classification. An eight-digit query may suggest a four-digit heading. A search result is a candidate. The product description must independently match. Input GST and purchase credit remain separate. Do not assume a wheeled trolley qualifies for the cotton or jute shopping bag entry. Review other notifications, special rates, exemptions, place of supply and eligibility with a qualified professional.
+The local snapshot at `Frontend/src/data/cbic-goods-rates.json` contains the CBIC page's published goods rows: schedules I–VII, nil-rate goods and the separate compensation-cess table. It stores 1,778 goods entries, including omitted rows, and 1,433 entries with a selectable GST rate, plus 66 compensation-cess entries. The source is [CBIC GST goods rates](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html).
 
-- [IGST 9/2025, effective 22 September 2025](https://www.courier.cbic.gov.in/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf) · The picker shows the schedule number and serial beside each entry.
-- [Cotton and jute bag examples](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163561&lang=2&reg=48)
-- [CT 1/2026, effective 1 May 2026](https://taxinformation.cbic.gov.in/view-pdf/1010641/ENG/Notifications) · Amendments to beverage codes are outside the included entries.
+In the calculator, search by an HSN, product name or description, then choose the exact **Description of Goods**. A product name is a search hint; it does not classify the item. The selected IGST percentage fills Sales GST. Supplier invoice details still determine purchase GST and input-credit assumptions. Rates can differ within one HSN heading based on the exact item, material, packaging, use or stated exceptions.
+
+The dataset preserves compensation-cess entries separately. The profit calculation does not include compensation cess because some entries use per-unit or other conditional bases. Review that schedule when it may apply. CBIC also says its online list is not a complete or exhaustive list of exemptions or concessional rates, so check the linked notification and current records.
+
+To refresh the snapshot from the official page on Windows, run:
+
+```powershell
+pwsh -File Backend/cloud/scripts/import-cbic-goods-rates.ps1 -RetrievedAt YYYY-MM-DD
+```
+
+Other references:
+
+- [IGST 9/2025](https://www.courier.cbic.gov.in/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf)
+- [CT 1/2026 amendments](https://taxinformation.cbic.gov.in/view-pdf/1010641/ENG/Notifications)
 
 ## Selling fees
 

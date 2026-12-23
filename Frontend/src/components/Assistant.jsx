@@ -4,8 +4,10 @@ import { ShieldCheck, BookOpen, Tags, Check, Scale } from 'lucide-react'
 import { fmt } from '../models/model'
 import {
   snapshot,
-  goods,
-  matches,
+  cbicGoods,
+  cbicRateSnapshot,
+  matchesCbicGoods,
+  findGoods,
   amCategories,
   steps,
   cardFor,
@@ -95,24 +97,26 @@ export function History() {
 }
 export function TaxPicker({ f, change, close }) {
   const [q, query] = useState(''),
-    [id, choose] = useState(f.hsnKey || '')
-  const rows = matches(q),
-    g = rows.find((x) => x.id === id)
+    [id, choose] = useState(cbicGoods.some((x) => x.id === f.hsnKey) ? f.hsnKey : '')
+  const rows = matchesCbicGoods(q),
+    g = cbicGoods.find((x) => x.id === id),
+    previous = f.hsnKey && !g ? findGoods(f.hsnKey) : null
+  const schedules = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'Nil rate']
   return (
     <div className="rateUI">
       <p>
-        Search {goods.length} descriptions from the 22 Sep 2025 schedule. A 4-digit heading can have
-        several rates. Longer codes may show heading-level suggestions. Confirm the exact item and
-        current rules.
+        Search the {cbicRateSnapshot.selectableCount.toLocaleString('en-IN')} selectable CBIC goods
+        descriptions saved on {cbicRateSnapshot.retrievedAt}. Search by product name, HSN or
+        description, then choose the exact Description of Goods. Product name is only a search hint.
       </p>
       <label>
-        HSN or product
+        Product name, HSN or description
         <span className="field">
           <input
-            aria-label="HSN or product"
-            placeholder="Try 3305, tea or cotton"
+            aria-label="Product name, HSN or description"
+            placeholder="Try 3926, plastic beads or jewellery"
             value={q}
-            maxLength={65}
+            maxLength={100}
             onChange={(e) => {
               query(e.target.value)
               choose('')
@@ -120,29 +124,70 @@ export function TaxPicker({ f, change, close }) {
           />
         </span>
       </label>
-      <div className="choices">
-        {rows.map((x) => (
-          <button key={x.id} aria-pressed={id === x.id} onClick={() => choose(x.id)}>
-            <span>
-              <small>
-                {x.code} · Entry {x.id}
-              </small>
-              {x.label}
-            </span>
-            <b>{x.tax}%</b>
-          </button>
-        ))}
-        {!rows.length && (
-          <p role="status">
-            No supported match. Verify the rate separately and enter Sales GST under GST & credits.
-          </p>
-        )}
-      </div>
+      <label>
+        Description of Goods ({rows.length.toLocaleString('en-IN')} matches)
+        <span className="field">
+          <select
+            aria-label="Description of Goods"
+            value={id}
+            onChange={(e) => choose(e.target.value)}
+          >
+            <option value="">Choose the exact matching description</option>
+            {schedules.map((schedule) => {
+              const choices = rows.filter((x) => x.schedule === schedule)
+              return choices.length ? (
+                <optgroup key={schedule} label={schedule === 'Nil rate' ? schedule : 'Schedule ' + schedule}>
+                  {choices.map((x) => (
+                    <option key={x.id} value={x.id}>
+                      {(x.code || 'HSN not listed') +
+                        ' · S.No. ' +
+                        x.serial +
+                        ' · ' +
+                        x.label +
+                        ' · ' +
+                        x.tax +
+                        '%'}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null
+            })}
+          </select>
+        </span>
+      </label>
+      {!rows.length && (
+        <p role="status">
+          No CBIC goods description matched. Clear the search and choose the correct description, or
+          enter a verified rate manually under GST & credits.
+        </p>
+      )}
       <p>
-        {g ? 'Selected ' + g.code + ' · ' + g.label + '. ' : ''}Applies to sales only. Use the
-        supplier invoice for purchase GST. Check mixed materials and wheeled bags separately.
+        {g
+          ? 'Selected HSN ' +
+            (g.code || 'not listed') +
+            ' · Schedule ' +
+            g.schedule +
+            ', S.No. ' +
+            g.serial +
+            ' · ' +
+            g.label +
+            ' · IGST ' +
+            g.tax +
+            '%. '
+          : ''}
+        The selected IGST rate fills Sales GST. Purchase GST comes from your supplier invoice.
       </p>
-      <Source id="gst">IGST 9/2025 · schedules I and II</Source>
+      {previous && (
+        <p role="status">
+          This product has an HSN selection from the earlier saved rate list. Choose a current CBIC
+          description to update it.
+        </p>
+      )}
+      <p className="fine">
+        The local file also stores the page's nil-rate, special-rate and Compensation Cess entries.
+        Compensation Cess is separate and is not included in this profit calculation.
+      </p>
+      <Source id="cbic">CBIC GST goods rate table</Source>
       <button
         className="btn primary"
         disabled={!g}
@@ -151,7 +196,7 @@ export function TaxPicker({ f, change, close }) {
           close()
         }}
       >
-        Confirm match and apply {g ? g.tax + '%' : ''}
+        Apply {g ? g.tax + '%' : 'selected'} Sales GST
       </button>
       {f.hsnKey && (
         <button
@@ -339,7 +384,7 @@ export function FeePicker({ f, change, close }) {
   )
 }
 export function Assistant({ f, change, open }) {
-  const g = goods.find((x) => x.id === f.hsnKey)
+  const g = findGoods(f.hsnKey)
   let card
   try {
     if (f.card) card = cardFor(f)

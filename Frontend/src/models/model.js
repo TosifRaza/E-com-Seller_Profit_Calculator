@@ -1,6 +1,6 @@
 import { marketStudy } from '../engines/marketEngine'
 import { selectProduct } from '../engines/selection'
-import { resolveForm, applyTiers, goods } from '../engines/rules'
+import { resolveForm, applyTiers, findGoods } from '../engines/rules'
 import { d, report } from '../../../Shared/domain/engine'
 import { example, markets, fees } from './defaults'
 export { example, markets, fees }
@@ -211,7 +211,7 @@ export function exportCSV(list) {
           (x) => x?.toFixed(2) ?? '',
         ),
         f.sample ? 'Review inputs' : 'Reviewed inputs',
-        cell(goods.find((g) => g.id === f.hsnKey)?.code || ''),
+        cell(findGoods(f.hsnKey)?.code || ''),
         p.regime === 'regular' ? f.tax : '',
         cell(f.card ? f.card + ' ' + p.fees.platform[0].source : 'Manual'),
         f.shipping,
